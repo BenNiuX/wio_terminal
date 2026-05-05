@@ -31,6 +31,7 @@ mod pins;
 mod sensors;
 mod serial;
 mod sound;
+mod spi;
 mod storage;
 
 pub use buttons::*;
@@ -40,6 +41,7 @@ pub use pins::*;
 pub use sensors::*;
 pub use serial::*;
 pub use sound::*;
+pub use spi::*;
 pub use storage::*;
 
 #[cfg(feature = "wifi")]
