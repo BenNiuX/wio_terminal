@@ -3,6 +3,7 @@ use super::display::Display;
 use super::sensors::{Accelerometer, LightSensor};
 use super::serial::{Uart, Usb};
 use super::sound::{Buzzer, Microphone};
+use super::spi::SpiInterface;
 use super::storage::{QSPIFlash, SDCard};
 use super::wifi::WifiPins;
 
@@ -96,15 +97,31 @@ pub mod aliases {
         }
         PB00 {
             name: spi_miso
+            aliases: {
+                AlternateD: SpiMiso,
+                Reset: SpiMisoReset
+            }
         }
         PB01 {
             name: spi_cs
+            aliases: {
+                PushPullOutput: SpiCs,
+                Reset: SpiCsReset
+            }
         }
         PB02 {
             name: spi_mosi
+            aliases: {
+                AlternateD: SpiMosi,
+                Reset: SpiMosiReset
+            }
         }
         PB03 {
             name: spi_sck
+            aliases: {
+                AlternateD: SpiSck,
+                Reset: SpiSckReset
+            }
         }
         PB26 {
             name: uart_tx,
@@ -535,6 +552,8 @@ pub struct Sets {
     pub wifi: WifiPins,
 
     pub header_pins: HeaderPins,
+
+    pub spi: SpiInterface,
 }
 
 impl Pins {
@@ -631,6 +650,13 @@ impl Pins {
             dir: self.rtl8720d_dir,
         };
 
+        let spi = SpiInterface {
+            cs: self.spi_cs,
+            sck: self.spi_sck,
+            mosi: self.spi_mosi,
+            miso: self.spi_miso,
+        };
+
         Sets {
             accelerometer,
             buzzer,
@@ -645,6 +671,7 @@ impl Pins {
             buttons,
             wifi,
             header_pins,
+            spi,
         }
     }
 }
